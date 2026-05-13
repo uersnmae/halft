@@ -4,6 +4,15 @@
 
 If 42's `libft` helps you understand C and system programming by reimplementing parts of the C standard library, `halft` aims to help you build embedded fundamentals by directly working with MCU peripherals.
 
+## Target
+
+- MCU: STM32F767ZI
+- Core: ARM Cortex-M7
+- Vendor family: STM32F7
+- Primary reference: STM32F7 reference manual and STM32F767ZI datasheet
+
+The initial implementation targets STM32F767ZI specifically. Portability can be considered later, but the first priority is to understand and implement the peripherals correctly for this MCU.
+
 ## Goals
 
 - Understand register-level programming with CMSIS
@@ -11,6 +20,8 @@ If 42's `libft` helps you understand C and system programming by reimplementing 
 - Learn how to translate MCU datasheets and reference manuals into code
 - Build low-level embedded code without depending on vendor HAL libraries
 - Organize the result as a reusable interface library
+- Use the library as a foundation for a future FreeRTOS port
+- Run a simple HTTP server on top of the final system
 
 ## Project Direction
 
@@ -109,15 +120,26 @@ int main(void)
 
 ## Development Environment
 
-The target MCU, board, and toolchain are not fixed yet.
-
 The expected environment is:
 
-- ARM Cortex-M based MCU
-- CMSIS Core and CMSIS Device headers
+- STM32F767ZI MCU
+- ARM Cortex-M7 based development environment
+- CMSIS Core and STM32F7 CMSIS Device headers
 - GCC ARM Embedded or Clang-based ARM toolchain
 - Makefile or CMake
 - Debug tools such as OpenOCD, ST-Link, or J-Link
+
+The exact development board is not fixed in this document yet. If a specific board is used, its pin map and hardware constraints should be documented separately.
+
+## Long-Term Milestone
+
+The final goal of this project is to build enough low-level infrastructure to run a small networked embedded system:
+
+1. Implement basic peripheral drivers with CMSIS
+2. Build board support code for STM32F767ZI
+3. Port FreeRTOS
+4. Add the required network interface support
+5. Run a simple HTTP server
 
 ## Documentation Rules
 
@@ -136,7 +158,7 @@ Documentation should include:
 
 This project is in the initial design stage.
 
-The next step is to build the CMSIS-based project skeleton, then implement GPIO first.
+The next step is to build the CMSIS-based project skeleton for STM32F767ZI, then implement GPIO first.
 
 ## License
 
